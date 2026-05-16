@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Emoji Café</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --cream: #fff7e8;
+      --peach: #ffd5bd;
+      --coral: #ff8f70;
+      --ink: #312019;
+      --mint: #c8f7dc;
+      --shadow: 0 24px 70px rgba(111, 63, 40, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 213, 189, 0.9), transparent 34rem),
+        radial-gradient(circle at bottom right, rgba(200, 247, 220, 0.95), transparent 28rem),
+        var(--cream);
+    }
+
+    .cat-card {
+      width: min(100%, 880px);
+      overflow: hidden;
+      border: 3px solid rgba(49, 32, 25, 0.12);
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: clamp(2rem, 5vw, 4rem);
+      background: linear-gradient(135deg, rgba(255, 213, 189, 0.88), rgba(255, 247, 232, 0.5));
+    }
+
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9c4b32;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      line-height: 0.9;
+    }
+
+    .hero-cat {
+      display: grid;
+      place-items: center;
+      width: clamp(8rem, 22vw, 13rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: white;
+      box-shadow: inset 0 -12px 0 rgba(255, 143, 112, 0.22), 0 18px 45px rgba(156, 75, 50, 0.24);
+      font-size: clamp(4.5rem, 12vw, 8rem);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    main {
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .intro {
+      max-width: 58ch;
+      margin: 0 0 2rem;
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 0 0 2rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .emoji-grid li {
+      display: grid;
+      gap: 0.5rem;
+      justify-items: center;
+      padding: 1.2rem;
+      border: 2px solid rgba(49, 32, 25, 0.08);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff, #fff8f0);
+      font-weight: 800;
+      text-align: center;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .emoji-grid li:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 16px 28px rgba(111, 63, 40, 0.16);
+    }
+
+    .emoji {
+      font-size: 3.3rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 3.25rem;
+      padding: 0.85rem 1.35rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--coral);
+      color: white;
+      box-shadow: 0 12px 26px rgba(255, 143, 112, 0.36);
+      font: inherit;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button.secondary {
+      background: var(--ink);
+      box-shadow: 0 12px 26px rgba(49, 32, 25, 0.24);
+    }
+
+    footer {
+      padding: 1.2rem 3rem 2rem;
+      color: rgba(49, 32, 25, 0.68);
+      text-align: center;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50% { transform: translateY(-12px) rotate(-4deg); }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cat {
+        justify-self: center;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="cat-card" aria-labelledby="page-title">
+    <header>
+      <div>
+        <p class="eyebrow">Pawsitive vibes only</p>
+        <h1 id="page-title">Cat Emoji Café</h1>
+      </div>
+      <div class="hero-cat" aria-hidden="true">😺</div>
+    </header>
+
+    <main>
+      <p class="intro">
+        Welcome to a cozy little HTML hangout filled with cat emojis, soft colors,
+        playful hover cards, and buttons ready for your next feline-friendly idea.
+      </p>
+
+      <ul class="emoji-grid" aria-label="Cat emoji moods">
+        <li><span class="emoji" aria-hidden="true">😻</span>Heart Eyes</li>
+        <li><span class="emoji" aria-hidden="true">😸</span>Happy Purr</li>
+        <li><span class="emoji" aria-hidden="true">😹</span>Laughing Cat</li>
+        <li><span class="emoji" aria-hidden="true">😽</span>Kissy Kitty</li>
+        <li><span class="emoji" aria-hidden="true">🙀</span>Surprised Meow</li>
+        <li><span class="emoji" aria-hidden="true">😿</span>Tiny Tear</li>
+      </ul>
+
+      <div class="actions" aria-label="Cat actions">
+        <a class="button" href="#page-title">🐾 Start Purring</a>
+        <a class="button secondary" href="mailto:cats@example.com">🐈 Send Meow Mail</a>
+      </div>
+    </main>
+
+    <footer>Made with whiskers, naps, and lots of cat emojis. 🐱✨</footer>
+  </section>
+</body>
+</html>
